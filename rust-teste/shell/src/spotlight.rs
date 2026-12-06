@@ -3487,9 +3487,11 @@ fn rebuild_keep() {
     rebuild();
     st.scroll = sc_;
     st.scroll_now = sc_;
-    if st.edit {
-        st.sel = -1;
-    }
+    // sem seleção: a lista refeita escolhia o primeiro app e o quadro seguinte rolava até ele (ocultar um app lá
+    // embaixo levava para o alto)
+    st.sel = -1;
+    st.shown_sel = -1;
+    st.shown_rows = st.rows.len();
     animate();
     paint();
 }
